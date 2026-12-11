@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Režnický Reality</title>
+<meta name="claude:search" content="Webová stránka realitnej maklérky s ponukou bytov, domov a chát na predaj a prenájom. Návštevník filtruje ponuky podľa typu, lokality a ceny a otvára detail s galériou fotiek a popisom. Tmavý elegantný dizajn s veľkými fotkami, plynulým scrollovaním a animovaným odkrývaním textu, podobný luxusným developerským webom.">
+<meta name="description" content="Režnický Reality – Martina Režnický, realitná maklérka. Predaj bytov, domov, chát, pozemkov a obchodných priestorov v okrese Rožňava a na Gemeri.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: pokojný, elegantný, osobný – maklérka, ktorej veríte
+   IDEA: luxusný developerský web: skutočné fotky na celú obrazovku, plynulý scroll, text sa odkrýva po slovách
+   PICTURE: celoobrazovková prezentácia fotiek jej nehnuteľností v ráme, ktorý sa pri scrollovaní roztiahne
+   COLOUR and TYPE: uhoľ #231f20, krémová #e8e4de, papier #ece7df; Cormorant Garamond kurzíva + Manrope
+   LAYOUT: plná šírka, pripnuté fotopanely 01–03, mriežka ponúk s filtrami, detail ako samostatná stránka */
+:root{--bg:#231f20;--bg2:#2b2627;--ink:#e8e4de;--mute:#a39b90;--line:rgba(232,228,222,.16);--paper:#ece7df;--dark:#231f20;--acc:#c9b79c;--ease:cubic-bezier(.22,1,.36,1);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(72px,10vw,150px) 0}
+.label{font-size:13px;letter-spacing:.02em;color:var(--mute)}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:300;margin:0;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(44px,6.6vw,92px);font-style:italic}
+h3{font-size:28px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid currentColor;background:none;color:inherit;font:500 15px Manrope,sans-serif;cursor:pointer;text-decoration:none;transition:background .4s var(--ease),color .4s var(--ease),border-color .4s}
+.btn:hover,.btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.solid:hover{background:transparent;color:var(--ink)}
+.btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,button:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* odkrývanie */
+.line{display:inline-block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em;vertical-align:bottom}
+.line>span{display:inline-block;transform:translateY(110%);transition:transform 1.2s var(--ease)}
+.in .line>span,.line.in>span{transform:none}
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.clip{clip-path:inset(14% 0 0 0 round 22px);transition:clip-path 1.4s var(--ease)}
+.in .clip,.clip.in{clip-path:inset(0 0 0 0 round 22px)}
+
+/* úvod */
+#intro{position:fixed;inset:0;z-index:60;background:var(--bg);display:grid;place-items:center;transition:transform 1.3s var(--ease)}
+#intro.done{transform:translateY(-100%)}
+#intro .logo{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:300;font-size:clamp(54px,11vw,160px);line-height:1}
+#intro .bar{position:absolute;left:0;bottom:0;height:2px;background:var(--ink);width:0;transition:width .2s linear}
+#intro .pct{position:absolute;left:max(4vw,16px);bottom:28px;font-size:13px}
+#intro .by{position:absolute;right:max(4vw,16px);bottom:28px;font-size:13px}
+
+/* navigácia */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px max(4vw,16px);transition:background .5s,padding .5s,transform .6s var(--ease)}
+nav.solid{background:rgba(35,31,32,.86);backdrop-filter:blur(10px);padding-block:12px}
+nav.hide{transform:translateY(-100%)}
+nav .brand{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:28px;text-decoration:none;line-height:1}
+nav .links{display:flex;gap:clamp(12px,2.4vw,32px);flex-wrap:wrap;font-size:14px;align-items:center}
+nav .links a{text-decoration:none;padding:10px 0;position:relative}
+nav .links a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease)}
+nav .links a:hover::after{transform:scaleX(1);transform-origin:left}
+
+/* hero */
+.hero{height:170vh;position:relative}
+.hero .stick{position:sticky;top:0;height:100svh;display:grid;padding:var(--pad,14px)}
+.frame{position:relative;border-radius:var(--rad,36px);overflow:hidden;display:grid;align-content:end;background:#151213}
+.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.14);transition:opacity 1.8s var(--ease),transform 9s linear}
+.slides img.on{opacity:1;transform:scale(1.0)}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,15,16,.5),rgba(18,15,16,.1) 28%,rgba(18,15,16,.25) 50%,rgba(18,15,16,.85)),linear-gradient(90deg,rgba(18,15,16,.45),rgba(18,15,16,0) 65%);pointer-events:none}
+.hero-in{position:relative;z-index:2;padding:clamp(20px,4vw,56px);display:grid;gap:22px;will-change:transform}
+.hero h1{font-size:clamp(58px,11.5vw,180px);font-style:italic;letter-spacing:-.01em}
+.hero-row{display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.hero p{max-width:500px;margin:0;font-size:17px}
+.strip{position:relative;z-index:2;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:14px clamp(20px,4vw,56px);border-top:1px solid var(--line);font-size:13px;align-items:center}
+.dots{display:flex;gap:6px;align-items:center}
+.dots i{width:22px;height:2px;background:rgba(232,228,222,.3);position:relative;overflow:hidden}
+.dots i.on::after{content:"";position:absolute;inset:0;background:var(--ink);transform-origin:left;animation:fill 6s linear forwards}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+.frame.plain{background:radial-gradient(120% 90% at 80% 0%,#3a3334 0%,#262122 45%,#1a1617 100%)}
+.frame.plain::after{background:none}
+.person{position:absolute;z-index:1;right:clamp(0px,6vw,110px);bottom:0;height:min(88%,860px);aspect-ratio:1089/1445;pointer-events:none;will-change:transform}
+.person::before{content:"";position:absolute;inset:8% -25% 0;background:radial-gradient(closest-side,rgba(232,215,190,.24),rgba(232,215,190,0));z-index:-1}
+.person img{width:100%;height:100%;object-fit:contain;object-position:bottom;opacity:0;transform:translateY(60px);transition:opacity 1.6s var(--ease) .5s,transform 1.6s var(--ease) .5s;-webkit-mask:linear-gradient(#000 82%,transparent);mask:linear-gradient(#000 82%,transparent)}
+.ready .person img{opacity:1;transform:none}
+.frame.plain .hero-in{padding-bottom:clamp(28px,6vw,80px)}
+
+/* o mne */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,6vw,96px);align-items:start}
+.big{font-size:clamp(26px,3.2vw,42px);line-height:1.2;font-family:"Cormorant Garamond",serif;font-weight:300;margin:0}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:clamp(48px,7vw,96px)}
+.pillars div{background:var(--bg);padding:30px}
+.pillars h3{font-style:italic;margin:8px 0 10px}
+.pillars p{margin:0;color:var(--mute)}
+
+/* pás */
+.marq{overflow:hidden;white-space:nowrap;border-block:1px solid var(--line);padding:22px 0}
+.marq div{display:inline-block;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:300;font-size:clamp(48px,8vw,120px);line-height:1;will-change:transform}
+
+/* pripnuté panely */
+.feat{position:relative;height:calc(var(--n,3) * 100vh + 100vh)}
+.fhead{display:none}
+.feat .stick{position:sticky;top:0;height:100svh;overflow:hidden}
+.fp{position:absolute;inset:0;opacity:0;transition:opacity 1.2s var(--ease);pointer-events:none;color:var(--ink);text-decoration:none;overflow:hidden}
+.fp.on{opacity:1;pointer-events:auto}
+.fp>img{width:100%;height:115%;object-fit:cover;transform:translateY(var(--py,0));will-change:transform}
+.fp::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,15,16,.8),rgba(18,15,16,.15) 60%,rgba(18,15,16,.1));pointer-events:none}
+.fp .txt{position:absolute;z-index:2;left:max(4vw,16px);right:max(4vw,16px);bottom:clamp(32px,8vh,96px);display:grid;gap:14px;max-width:640px;opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease) .15s,transform .9s var(--ease) .15s}
+.fp.on .txt{opacity:1;transform:none}
+.fp .num{font-size:13px;letter-spacing:.04em}
+.fp h3{font-size:clamp(40px,7vw,104px);font-style:italic;line-height:1}
+.fp p{margin:0 0 6px;max-width:520px;color:#ddd6cc}
+
+/* ponuky */
+.light{background:var(--paper);color:var(--dark)}
+.light .label{color:#6f675d}
+.light .btn:hover,.light .btn.on{background:var(--dark);color:var(--paper);border-color:var(--dark)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:32px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 0;border-block:1px solid rgba(35,31,32,.18);margin-bottom:36px}
+.filters .grp{display:flex;gap:6px;flex-wrap:wrap}
+.filters .sep{flex:1}
+select{font:16px Manrope,sans-serif;min-height:46px;border-radius:999px;border:1px solid rgba(35,31,32,.35);background:transparent;color:inherit;padding:0 16px}
+.light select option{color:#231f20}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:clamp(22px,2.6vw,36px) clamp(18px,2.4vw,32px)}
+.card{text-decoration:none;display:grid;gap:14px;cursor:pointer}
+.ph{position:relative;aspect-ratio:4/3;border-radius:22px;overflow:hidden;background:#cfc7bb}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.card:hover .ph img{transform:scale(1.06)}
+.ph .more{position:absolute;right:14px;bottom:14px;background:rgba(35,31,32,.85);color:var(--ink);font-size:13px;padding:8px 14px;border-radius:999px;opacity:0;transform:translateY(8px);transition:.6s var(--ease)}
+.card:hover .more{opacity:1;transform:none}
+.tags{position:absolute;top:14px;left:14px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{background:rgba(236,231,223,.94);color:#231f20;font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px}
+.tag.red{background:#231f20;color:#ece7df}
+.card h3{font-size:28px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:#5d564e}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid rgba(35,31,32,.18);padding-top:12px}
+.price{font-weight:600;font-size:18px;white-space:nowrap}
+.empty{grid-column:1/-1;padding:56px 24px;text-align:center;border:1px dashed rgba(35,31,32,.3);border-radius:22px}
+.empty h3{font-style:italic;font-size:36px;margin-bottom:8px}
+
+/* postup */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:48px}
+.steps div{border-top:1px solid var(--line);padding-top:18px}
+.steps b{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:300;font-size:42px;display:block;line-height:1}
+.steps p{color:var(--mute);margin:8px 0 0}
+
+/* kontakt */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,96px)}
+form{display:grid;gap:12px;align-content:start}
+form input,form textarea,form select{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:18px;padding:12px 16px;font:16px Manrope,sans-serif;min-height:48px}
+form textarea{min-height:130px;resize:vertical}
+.note{font-size:14px;color:var(--acc);min-height:22px}
+.cline{display:grid;gap:4px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cline a{text-decoration:none;font-size:20px}
+footer{padding:40px 0;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* detail */
+#detail{display:none;padding-top:96px}
+body.det #home{display:none}
+body.det #detail{display:block;animation:fadeup 1s var(--ease)}
+@keyframes fadeup{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.back{margin-bottom:24px}
+.gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;border-radius:26px;scrollbar-width:none}
+.gal::-webkit-scrollbar{display:none}
+.gal .ph{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:16/9;border-radius:26px;background:#151213}
+.gal .ph img{object-fit:contain}
+.galbar{display:flex;justify-content:space-between;align-items:center;margin:14px 0 40px;gap:12px}
+.galbar .btn{width:46px;padding:0;justify-content:center}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.thumbs button{flex:0 0 84px;aspect-ratio:4/3;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;background:#3a3334;cursor:pointer;opacity:.55;transition:opacity .4s}
+.thumbs button.on{border-color:var(--ink);opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.dgrid h1{font-size:clamp(42px,5.6vw,76px);font-style:italic;margin:10px 0 22px}
+.desc{white-space:pre-line;color:#d6d0c7}
+.side{position:sticky;top:96px;border:1px solid var(--line);border-radius:26px;padding:26px;display:grid;gap:4px}
+.side .price{font-size:32px;font-family:"Cormorant Garamond",serif;font-weight:400}
+.params{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:14px 0 20px;font-size:15px}
+.params dt{color:var(--mute)}.params dd{margin:0;text-align:right}
+
+/* GDPR */
+footer .flinks{display:flex;gap:16px}footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);line-height:1.45;cursor:pointer}
+.consent input{width:20px;height:20px;min-height:0;flex:none;margin-top:1px;accent-color:var(--acc)}
+#modal{position:fixed;inset:0;z-index:70;background:rgba(18,15,16,.7);backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px}
+#modal[hidden]{display:none}
+.mbox{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:26px;max-width:760px;width:100%;max-height:88vh;overflow:auto;padding:clamp(24px,4vw,48px);animation:fadeup .6s var(--ease)}
+.mbox h2{font-size:clamp(36px,5vw,56px);margin:6px 0 18px}.mbox h3{font-size:24px;font-style:italic;margin:24px 0 6px}
+.mbox p,.mbox li{color:#d6d0c7;font-size:15px}.mbox ul{padding-left:20px}
+.mclose{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:24px;cursor:pointer;line-height:1}
+#cbar{position:fixed;left:16px;right:16px;bottom:16px;z-index:40;max-width:720px;margin:0 auto;display:flex;gap:16px;align-items:center;background:rgba(43,38,39,.96);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:20px;padding:14px 18px;font-size:14px}
+#cbar[hidden]{display:none}#cbar p{margin:0;flex:1;color:#d6d0c7}#cbar a{color:var(--ink)}
+@media(max-width:600px){#cbar{flex-direction:column;align-items:stretch}footer .wrap{flex-direction:column}}
+
+/* mobilné prvky */
+.burger{display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink);cursor:pointer;position:relative}
+.burger i{position:absolute;left:14px;right:14px;height:1.5px;background:currentColor;transition:transform .5s var(--ease)}
+.burger i:first-child{top:19px}.burger i:last-child{top:26px}
+body.menu .burger i:first-child{transform:translateY(3.5px) rotate(45deg)}
+body.menu .burger i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+#menu{position:fixed;inset:0;z-index:19;background:var(--bg);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:90px max(6vw,20px) 40px;opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility .5s}
+body.menu #menu{opacity:1;visibility:visible}
+#menu>a{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:48px;line-height:1.15;text-decoration:none;transform:translateY(20px);transition:transform .7s var(--ease)}
+body.menu #menu>a{transform:none}
+#menu .mfoot{margin-top:32px;display:grid;gap:8px;font-size:16px}
+#menu .mfoot a{text-decoration:none;color:var(--mute)}
+#totop{position:fixed;right:16px;bottom:16px;z-index:15;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);text-decoration:none;font-size:20px;opacity:0;transform:translateY(20px);pointer-events:none;transition:.5s var(--ease)}
+#totop.show{opacity:1;transform:none;pointer-events:auto}
+#mbar{display:none}
+.more-btn{display:none;margin-top:16px}
+.desc.short{max-height:520px;overflow:hidden;-webkit-mask:linear-gradient(#000 70%,transparent)}
+.desc.short+.more-btn{display:inline-flex}
+
+@media(max-width:760px){
+  nav .links{display:none}.burger{display:block}
+  nav{padding:12px 16px}
+  .hero{height:auto}.hero .stick{position:relative;height:88svh;min-height:520px;padding:8px}
+  .frame{border-radius:24px}
+  .hero h1{font-size:clamp(52px,15vw,80px)}
+  .person{right:50%;transform:translateX(50%);height:46%;bottom:auto;top:52px}
+  .hero .stick{height:auto;min-height:88svh}
+  .frame{min-height:calc(88svh - 16px)}
+  .person img{-webkit-mask:linear-gradient(#000 55%,transparent 92%);mask:linear-gradient(#000 55%,transparent 92%)}
+  .frame.plain .hero-in{padding-top:0}
+  .hero p{font-size:16px}
+  .strip{padding:12px 20px}.strip #count{display:none}
+  .band{padding:64px 0}
+  .marq{padding:14px 0}
+  .feat{height:auto;padding:56px 0 8px}
+  .fhead{display:flex;justify-content:space-between;margin-bottom:14px}
+  .feat .stick{position:static;height:auto;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px;scrollbar-width:none}
+  .feat .stick::-webkit-scrollbar{display:none}
+  .fp{position:relative;flex:0 0 86%;height:70svh;min-height:440px;border-radius:22px;opacity:1;pointer-events:auto;scroll-snap-align:center}
+  .fp>img{height:100%;transform:none}
+  .fp::after{background:linear-gradient(180deg,rgba(18,15,16,0) 25%,rgba(18,15,16,.9) 80%)}
+  .fp .txt{opacity:1;transform:none;bottom:22px;left:20px;right:20px;gap:10px}
+  .fp h3{font-size:40px}.fp p{display:none}
+  .filters{gap:8px;padding:12px 0}
+  .filters .grp{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none}
+  .filters .grp::-webkit-scrollbar{display:none}
+  .filters .grp .btn{flex:none;min-height:42px;padding:0 18px}
+  .grid{gap:36px}
+  .card h3{font-size:26px}
+  .ph .more{opacity:1;transform:none}
+  #detail{padding-top:72px;padding-bottom:96px}
+  .gal{margin:0 -16px;border-radius:0}.gal .ph{border-radius:0;aspect-ratio:4/3}
+  .galbar .btn{display:none}
+  .dgrid h1{font-size:40px}
+  .side .btn.solid{display:none}
+  body.det #mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:16;gap:8px;align-items:center;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(35,31,32,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  #mbar div{flex:1;display:grid;line-height:1.2}#mbar b{font-size:17px;white-space:nowrap}
+  #mbar .btn{min-height:44px;padding:0 16px}
+  body.det #totop{display:none}
+  #totop{width:42px;height:42px;right:12px;bottom:12px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+  .steps b{font-size:36px}
+  .pillars div{padding:22px}
+}
+@media(max-width:900px){.about,.contact,.dgrid{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.side{position:static}}
+@media(max-width:600px){.pillars,.steps{grid-template-columns:minmax(0,1fr)}.filters .sep{display:none}.filters select{flex:1 1 140px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}#intro{display:none}.line>span,.rv{transform:none!important;opacity:1!important}.clip{clip-path:none!important}}
+</style>
+</head>
+<body class="lock">
+<div id="intro" aria-hidden="true"><div class="logo"><span class="line"><span>Režnický Reality</span></span></div><div class="bar" id="bar"></div><div class="pct" id="pct">0 %</div><div class="by">Martina Režnický</div></div>
+
+<nav id="nav">
+  <a class="brand" href="#top">Režnický Reality</a>
+  <div class="links"><a href="#ponuky">Ponuky</a><a href="#o-mne">O mne</a><a href="#postup">Ako pracujem</a><a href="#kontakt">Kontakt</a></div>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+</nav>
+<div id="menu" aria-hidden="true">
+  <a href="#ponuky">Ponuky</a><a href="#o-mne">O mne</a><a href="#postup">Ako pracujem</a><a href="#kontakt">Kontakt</a>
+  <div class="mfoot"></div>
+</div>
+<a id="totop" href="#top" aria-label="Hore">↑</a>
+<div id="mbar"></div>
+
+<main id="home">
+  <header class="hero" id="top">
+    <div class="stick" id="hstick">
+      <div class="frame">
+        <div class="slides" id="slides"></div>
+        <div class="person" id="person"><img src="img/martina-color.png" alt="JUDr. Martina Režnický"></div>
+        <div class="hero-in" id="hin">
+          <span class="label" style="color:var(--ink)">JUDr. Martina Režnický · realitná maklérka</span>
+          <h1 class="split">Predám vašu nehnuteľnosť</h1>
+          <div class="hero-row">
+            <p class="rv">Zastupujem predávajúcich v okrese Rožňava a na Gemeri. Byty, rodinné domy, chaty, pozemky aj obchodné priestory – od ocenenia a fotiek až po podpis zmluvy a odovzdanie kľúčov.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn solid rv" href="#kontakt" id="sellBtn">Chcem predať</a><a class="btn rv" href="#ponuky">Pozrieť ponuky</a></div>
+          </div>
+        </div>
+        <div class="strip"><span id="slname"></span><span id="count"></span></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="band" id="o-mne">
+    <div class="wrap">
+      <div class="about">
+        <div><span class="label rv">O mne</span><h2 class="split" style="margin-top:10px">Martina Režnický</h2></div>
+        <div>
+          <p class="big split">Každá nehnuteľnosť má svoj príbeh. Mojou prácou je predať tú vašu za správnu cenu a bez stresu.</p>
+          <p class="rv" style="color:var(--mute);margin-top:24px">Pôsobím v okrese Rožňava a v regióne Gemer. Zastupujem predávajúcich pri predaji bytov, rodinných domov, chát, pozemkov a obchodných priestorov a pomáham aj s prenájmom. Zabezpečím ocenenie, profesionálne fotky, inzerciu, obhliadky, kompletný právny servis a pomoc kupujúcemu s hypotékou.</p>
+        </div>
+      </div>
+      <div class="pillars rv">
+        <div><span class="label">Predávajúcim</span><h3>Predám za férovú cenu</h3><p>Ocenenie, fotografie, inzercia a obhliadky. Vy len podpíšete.</p></div>
+        <div><span class="label">Pozemky a priestory</span><h3>Aj komerčné nehnuteľnosti</h3><p>Stavebné pozemky, záhrady, obchodné priestory a kancelárie. Pripravím ich predaj aj prenájom.</p></div>
+        <div><span class="label">Prenajímateľom</span><h3>Spoľahlivý nájomca</h3><p>Výber nájomcu, zmluva, preberací protokol a odovzdanie bytu.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+  <section class="feat" id="feat" aria-label="Vybrané nehnuteľnosti">
+    <div class="fhead wrap"><span class="label">Vybrané nehnuteľnosti</span><span class="label">Potiahnite →</span></div>
+    <div class="stick" id="fstick"></div>
+  </section>
+
+  <section class="band light" id="ponuky">
+    <div class="wrap">
+      <div class="head">
+        <div><span class="label rv">Aktuálna ponuka</span><h2 class="split" style="margin-top:10px">Nehnuteľnosti</h2></div>
+        <span class="label" id="shown"></span>
+      </div>
+      <div class="filters rv" role="group" aria-label="Filtre">
+        <div class="grp" id="fDeal"><button class="btn" data-v="predaj">Predaj</button><button class="btn" data-v="prenajom">Prenájom</button></div>
+        <div class="grp" id="fType"><button class="btn" data-v="">Všetko</button><button class="btn" data-v="byt">Byty</button><button class="btn" data-v="dom">Domy</button><button class="btn" data-v="chata">Chaty</button><button class="btn" data-v="pozemok">Pozemky</button><button class="btn" data-v="priestor">Priestory</button></div>
+        <span class="sep"></span>
+        <select id="fLoc" aria-label="Lokalita"><option value="">Všetky lokality</option></select>
+        <select id="fSort" aria-label="Zoradiť"><option value="new">Najnovšie</option><option value="asc">Najlacnejšie</option><option value="desc">Najdrahšie</option><option value="area">Najväčšie</option></select>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="band" id="postup">
+    <div class="wrap">
+      <span class="label rv">Ako pracujem</span><h2 class="split" style="margin-top:10px">Od prvého telefonátu po odovzdanie kľúčov</h2>
+      <div class="steps">
+        <div class="rv"><b>Stretnutie</b><p>Pozriem si nehnuteľnosť a dohodneme sa na cene a postupe.</p></div>
+        <div class="rv"><b>Prezentácia</b><p>Fotky, popis a inzercia tam, kde kupujúci naozaj hľadajú.</p></div>
+        <div class="rv"><b>Obhliadky</b><p>Vediem obhliadky a vyjednávam za vás.</p></div>
+        <div class="rv"><b>Podpis</b><p>Zmluvy, úschova, kataster a odovzdanie – všetko vybavím.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="kontakt" style="background:var(--bg2)">
+    <div class="wrap contact">
+      <div>
+        <span class="label rv">Kontakt</span><h2 class="split" style="margin:10px 0 24px">Napíšte mi</h2>
+        <div class="cline rv"><span class="label">Realitná maklérka</span><span>JUDr. Martina Režnický</span></div>
+        <div class="cline rv" id="cPhone"></div>
+        <div class="cline rv" id="cMail"></div>
+        <div class="cline rv"><span class="label">Pôsobnosť</span><span>Okres Rožňava a región Gemer</span></div>
+        <div class="cline rv"><span class="label">Obchodné meno a sídlo</span><span>JUDr. Martina Režnický - Reality</span><span>Páterova 670/42, 048 01 Rožňava</span></div>
+        <div class="cline rv"><span class="label">Fakturačné údaje</span><span>IČO: 55735908 · DIČ: 1085696227</span><span>IBAN: SK13 0900 0000 0052 3144 3442</span></div>
+      </div>
+      <form id="form" class="rv">
+        <select id="fwhat" aria-label="Mám záujem"><option>Chcem predať</option><option>Chcem kúpiť</option><option>Chcem prenajať</option><option>Hľadám nájom</option></select>
+        <input id="fname" placeholder="Meno a priezvisko" required autocomplete="name">
+        <input id="fphone" placeholder="Telefón" type="tel" autocomplete="tel">
+        <textarea id="fmsg" placeholder="Správa – o akú nehnuteľnosť ide?"></textarea>
+        <label class="consent"><input type="checkbox" id="fok" required> <span>Súhlasím so spracovaním osobných údajov na účel vybavenia mojej požiadavky. Viac v časti <a href="#" data-open="gdpr">Ochrana osobných údajov</a>.</span></label>
+        <button class="btn solid" type="submit">Odoslať</button>
+        <div class="note" id="fnote" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<main id="detail"><div class="wrap" id="dwrap"></div></main>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> JUDr. Martina Režnický - Reality · Páterova 670/42, 048 01 Rožňava</span>
+  <span>IČO 55735908 · DIČ 1085696227 · IBAN SK13 0900 0000 0052 3144 3442</span>
+  <span class="flinks"><a href="#" data-open="gdpr">Ochrana osobných údajov</a><a href="#" data-open="cookies">Cookies</a></span>
+</div></footer>
+
+<div id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle" hidden>
+  <div class="mbox" data-lenis-prevent>
+    <button class="mclose" id="mclose" aria-label="Zavrieť">×</button>
+    <section data-doc="gdpr">
+      <span class="label">GDPR</span><h2 id="mtitle">Ochrana osobných údajov</h2>
+      <p>Tieto informácie poskytujeme podľa čl. 13 Nariadenia Európskeho parlamentu a Rady (EÚ) 2016/679 (GDPR) a zákona č. 18/2018 Z. z. o ochrane osobných údajov.</p>
+      <h3>Prevádzkovateľ</h3>
+      <p>Obchodné meno: JUDr. Martina Režnický - Reality<br>Miesto podnikania: Páterova 670/42, 048 01 Rožňava<br>IČO: 55735908, DIČ: 1085696227<br>Telefón: <span class="cfg-phone"></span>, e-mail: <span class="cfg-mail"></span></p>
+      <h3>Aké údaje spracúvame a prečo</h3>
+      <ul>
+        <li><b>Odpoveď na váš dopyt</b> – meno, telefón, e-mail a obsah správy, ktoré nám pošlete cez formulár, e-mailom alebo telefonicky. Právny základ: opatrenia pred uzavretím zmluvy na vašu žiadosť (čl. 6 ods. 1 písm. b) GDPR) alebo váš súhlas (čl. 6 ods. 1 písm. a)).</li>
+        <li><b>Sprostredkovanie predaja alebo prenájmu</b> – identifikačné a kontaktné údaje, údaje o nehnuteľnosti a údaje potrebné na prípravu zmlúv. Právny základ: plnenie zmluvy (čl. 6 ods. 1 písm. b)).</li>
+        <li><b>Zákonné povinnosti</b> – účtovníctvo, dane a povinnosti podľa zákona č. 297/2008 Z. z. o ochrane pred legalizáciou príjmov z trestnej činnosti. Právny základ: čl. 6 ods. 1 písm. c) GDPR.</li>
+      </ul>
+      <h3>Ako dlho údaje uchovávame</h3>
+      <p>Údaje z dopytu, ktorý nevedie k spolupráci, najviac 1 rok. Údaje zo zmlúv a účtovné doklady počas doby, ktorú určujú osobitné zákony (spravidla 5 až 10 rokov).</p>
+      <h3>Komu údaje poskytujeme</h3>
+      <p>Iba v nevyhnutnom rozsahu: advokátom a notárom pri príprave zmlúv, bankám pri financovaní, katastrálnemu úradu, účtovníkovi a orgánom verejnej moci, ak to vyžaduje zákon. Údaje neposielame do krajín mimo EÚ a nepoužívame ich na automatizované rozhodovanie ani profilovanie.</p>
+      <h3>Vaše práva</h3>
+      <p>Máte právo na prístup k údajom, ich opravu, vymazanie, obmedzenie spracúvania, prenosnosť a právo namietať. Súhlas môžete kedykoľvek odvolať e-mailom alebo telefonicky. Ak sa domnievate, že spracúvanie porušuje predpisy, môžete podať návrh na Úrad na ochranu osobných údajov SR, Hraničná 12, 820 07 Bratislava 27, www.dataprotection.gov.sk.</p>
+    </section>
+    <section data-doc="cookies">
+      <span class="label">Cookies</span><h2>Používanie cookies</h2>
+      <p>Tento web nepoužíva reklamné ani analytické cookies a nesleduje návštevníkov.</p>
+      <ul>
+        <li><b>Nevyhnutné úložisko</b> – v prehliadači si pamätáme vaše nastavenie filtrov v ponukách a to, že ste zavreli lištu o cookies. Tieto údaje nikam neodosielame.</li>
+        <li><b>Písma</b> – písmo sa načítava zo služby Google Fonts. Pri tom sa spoločnosti Google odovzdá vaša IP adresa.</li>
+      </ul>
+      <p>Uložené údaje môžete kedykoľvek vymazať v nastaveniach svojho prehliadača.</p>
+    </section>
+  </div>
+</div>
+
+<div id="cbar" hidden><p>Tento web používa iba nevyhnutné úložisko v prehliadači a písma Google Fonts. Nesledujeme vás. <a href="#" data-open="cookies">Viac o cookies</a></p><button class="btn solid" id="cok">Rozumiem</button></div>
+
+<script src="data/listings.js"></script>
+<script src="js/lenis.min.js"></script>
+<script>
+{
+/* Kontaktné údaje */
+const CONFIG = { phone: "+421 915 434 898", email: "reznickyreality@gmail.com" };
+/* Úvodná fotka (stála) */
+const HERO_IMAGE = "", HERO_PLACE = "Okres Rožňava · Gemer";  /* prázdne = úvod bez fotky */
+/* Vybrané ponuky: [číslo inzerátu, poradie fotky, nadpis] */
+const FEATURED = [[197030992,1,"Vinársky dom v Slovenskom krase"],[196713920,1,"Horská chata v Slovenskom raji"],[197651329,1,"Rodinný dom pod lesom"]];
+
+const L = (window.LISTINGS || []).slice();
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf = n => n.toLocaleString("sk-SK").replace(/ /g, " ");
+const TYPES = {byt:"Byt", dom:"Dom", chata:"Chata", pozemok:"Pozemok", priestor:"Obchodný priestor", "iné":"Iné"};
+const imgs = l => l.images && l.images.length ? l.images :
+  Array.from({length:l.photos||1}, (_, i) => `https://www.bazos.sk/img/${i+1}/${String(l.id).slice(-3)}/${l.id}.jpg`);
+const byId = id => L.find(l => l.id === id);
+const pic = (id, n) => { const l = byId(id); return l ? imgs(l)[Math.min(n, imgs(l).length) - 1] : ""; };
+const priceTxt = l => l.price ? nf(l.price) + " €" + (l.deal === "prenajom" ? " / mes." : "") : (l.priceNote || "Cena na vyžiadanie");
+const metaTxt = l => [l.rooms && l.type === "byt" ? l.rooms + "-izb." : "", l.area ? nf(l.area) + " m²" : "", l.land ? "pozemok " + nf(l.land) + " m²" : ""].filter(Boolean);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mq760 = matchMedia("(max-width: 760px)"), mobile = () => mq760.matches;
+const touch = matchMedia("(pointer: coarse)").matches;
+
+/* nadpisy sa odkrývajú po slovách */
+document.querySelectorAll(".split").forEach(el => {
+  const words = el.textContent.trim().split(/\s+/);
+  el.innerHTML = words.map((w, i) => `<span class="line"><span style="transition-delay:${i * 60}ms">${esc(w)}</span></span>`).join(" ");
+});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin: "0px 0px -8% 0px"});
+let ready = false;
+const watch = root => root.querySelectorAll(".split,.rv,.clip").forEach(el => io.observe(el));
+
+/* plynulý scroll */
+let lenis = null;
+if (window.Lenis && !reduce && !touch) {
+  lenis = new Lenis({duration: 1.25, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), anchors: {offset: -70}});
+  const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+  lenis.stop();
+}
+const toTop = () => lenis ? lenis.scrollTo(0, {immediate: true, force: true}) : scrollTo(0, 0);
+
+/* úvod s počítadlom podľa načítania fotiek */
+const heroSrc = HERO_IMAGE ? [HERO_IMAGE] : [];
+let loaded = 0, shown = 0;
+heroSrc.forEach(s => { const im = new Image(); im.onload = im.onerror = () => loaded++; im.src = s; });
+setTimeout(() => { loaded = heroSrc.length; }, 6000);
+requestAnimationFrame(() => $("#intro .line").classList.add("in"));
+const finish = () => {
+  $("#intro").classList.add("done"); document.body.classList.remove("lock"); document.body.classList.add("ready"); if (lenis) lenis.start();
+  ready = true; setTimeout(() => watch(document), 350);
+};
+if (reduce) finish();
+else {
+  const tick = setInterval(() => {
+    const target = heroSrc.length ? Math.max(loaded / heroSrc.length * 100, Math.min(shown + 1.5, 85)) : 100;
+    shown = Math.min(100, shown + Math.max(.8, (target - shown) * .18));
+    $("#pct").textContent = Math.round(shown) + " %"; $("#bar").style.width = shown + "%";
+    if (shown >= 99.5) { clearInterval(tick); setTimeout(finish, 400); }
+  }, 40);
+}
+
+/* úvodná fotka */
+if (HERO_IMAGE) { $("#slides").innerHTML = `<img src="${esc(HERO_IMAGE)}" alt="">`; requestAnimationFrame(() => $("#slides img").classList.add("on")); }
+else document.querySelector(".frame").classList.add("plain");
+$("#slname").textContent = HERO_PLACE;
+$("#yr").textContent = new Date().getFullYear();
+$("#count").textContent = L.length + " aktuálnych ponúk";
+
+/* vybrané – pripnuté panely (na mobile posúvanie do strany) */
+const F = FEATURED.filter(([i]) => byId(i));
+$("#feat").style.setProperty("--n", F.length);
+$("#fstick").innerHTML = F.map(([i, n, head], k) => {
+  const l = byId(i); const first = String(l.desc || "").replace(/\u200b/g, "").split("\n").find(x => x.trim().length > 40) || "";
+  return `<a class="fp${k ? "" : " on"}" href="#n-${l.id}"><img src="${esc(pic(i, n))}" alt="${esc(head)}" loading="lazy"><div class="txt"><span class="num">0${k + 1} / 0${F.length} · ${esc(l.locality)} · ${esc(priceTxt(l))}</span><h3>${esc(head)}</h3><p>${esc(first.length > 200 ? first.slice(0, 197) + "…" : first)}</p><span class="btn" style="justify-self:start">Pozrieť nehnuteľnosť</span></div></a>`;
+}).join("");
+$("#marq").textContent = "Okres Rožňava · Gemer · Byty · Domy · Pozemky · Obchodné priestory · ".repeat(4);
+
+/* efekty viazané na scroll */
+let lastY = 0;
+const onScroll = () => {
+  if (document.body.classList.contains("det")) return;
+  const y = scrollY, vh = innerHeight, nav = $("#nav");
+  nav.classList.toggle("solid", y > 60); nav.classList.toggle("hide", y > lastY + 2 && y > vh * 1.2); if (y < lastY - 2) nav.classList.remove("hide"); lastY = y;
+  const hp = mobile() ? 0 : Math.min(1, Math.max(0, y / (vh * .7)));
+  $("#totop").classList.toggle("show", y > vh * 1.5);
+  $("#hstick").style.setProperty("--pad", (14 * (1 - hp)) + "px");
+  $("#hstick").style.setProperty("--rad", (36 * (1 - hp)) + "px");
+  $("#hin").style.transform = mobile() ? "" : `translateY(${-y * .25}px)`;
+  $("#person").style.transform = mobile() ? "" : `translateY(${y * .12}px) scale(${1 + hp * .04})`; $("#hin").style.opacity = 1 - hp * .9;
+  const mq = $("#marq"), mr = mq.parentElement.getBoundingClientRect();
+  if (mr.top < vh && mr.bottom > 0) mq.style.transform = `translateX(${-(vh - mr.top) * .35}px)`;
+  const fe = $("#feat"), r = fe.getBoundingClientRect();
+  if (!mobile() && r.top < vh && r.bottom > 0 && F.length) {
+    const p = Math.min(.999, Math.max(0, -r.top / (r.height - vh)));
+    const k = Math.floor(p * F.length);
+    fe.querySelectorAll(".fp").forEach((el, i) => { el.classList.toggle("on", i === k); el.querySelector("img").style.setProperty("--py", (-(p * F.length - i) * 5) + "%"); });
+  }
+};
+if (!reduce) addEventListener("scroll", onScroll, {passive: true});
+onScroll();
+
+$("#sellBtn").onclick = () => { $("#fwhat").value = "Chcem predať"; };
+
+/* GDPR: modálne okno a lišta o cookies */
+const modal = $("#modal");
+const openDoc = id => { modal.querySelectorAll("[data-doc]").forEach(x => x.hidden = x.dataset.doc !== id); modal.hidden = false; if (lenis) lenis.stop(); $("#mclose").focus(); modal.querySelector(".mbox").scrollTop = 0; };
+const closeDoc = () => { modal.hidden = true; if (lenis) lenis.start(); };
+document.addEventListener("click", e => { const a = e.target.closest("[data-open]"); if (a) { e.preventDefault(); openDoc(a.dataset.open); } });
+$("#mclose").onclick = closeDoc;
+modal.addEventListener("click", e => { if (e.target === modal) closeDoc(); });
+addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeDoc(); });
+let cookieOk = false; try { cookieOk = localStorage.getItem("rr-cookies") === "1"; } catch (e) {}
+if (!cookieOk) setTimeout(() => { $("#cbar").hidden = false; }, 2500);
+$("#cok").onclick = () => { $("#cbar").hidden = true; try { localStorage.setItem("rr-cookies", "1"); } catch (e) {} };
+
+/* mobilné menu */
+const menu = $("#menu"), burger = $("#burger");
+const setMenu = open => { document.body.classList.toggle("menu", open); burger.setAttribute("aria-expanded", open); menu.setAttribute("aria-hidden", !open); };
+burger.onclick = () => setMenu(!document.body.classList.contains("menu"));
+menu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+$("#totop").onclick = e => { e.preventDefault(); if (location.hash.startsWith("#n-")) { location.hash = "ponuky"; return; } lenis ? lenis.scrollTo(0) : scrollTo({top: 0, behavior: "smooth"}); };
+
+/* kontakt */
+const tel = CONFIG.phone.replace(/\s/g, "");
+$("#cPhone").innerHTML = `<span class="label">Telefón</span><a href="tel:${esc(tel)}">${esc(CONFIG.phone)}</a>`;
+$("#menu .mfoot").innerHTML = `<a href="tel:${esc(tel)}">${esc(CONFIG.phone)}</a><a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>`;
+document.querySelectorAll(".cfg-phone").forEach(x => x.textContent = CONFIG.phone);
+document.querySelectorAll(".cfg-mail").forEach(x => x.textContent = CONFIG.email);
+$("#cMail").innerHTML = `<span class="label">E-mail</span><a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>`;
+$("#form").addEventListener("submit", e => {
+  e.preventDefault();
+  const body = `${$("#fwhat").value}\nMeno: ${$("#fname").value}\nTelefón: ${$("#fphone").value}\n\n${$("#fmsg").value}`;
+  location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent("Dopyt z webu")}&body=${encodeURIComponent(body)}`;
+  $("#fnote").textContent = "Otvára sa váš e-mail so správou. Ak sa neotvorí, napíšte na " + CONFIG.email + " alebo volajte " + CONFIG.phone + ".";
+});
+
+/* ponuky a filtre */
+const st = {deal: "predaj", type: "", loc: "", sort: "new"};
+try { Object.assign(st, JSON.parse(localStorage.getItem("rr-filter") || "{}")); } catch (e) {}
+const locs = [...new Set(L.map(l => l.district || l.locality))].sort((a, b) => a.localeCompare(b, "sk"));
+$("#fLoc").innerHTML += locs.map(x => `<option>${esc(x)}</option>`).join("");
+const seg = (id, key) => $(id).querySelectorAll("button").forEach(b => { b.classList.toggle("on", b.dataset.v === st[key]); b.onclick = () => { st[key] = b.dataset.v; render(); }; });
+$("#fLoc").onchange = e => { st.loc = e.target.value; render(); };
+$("#fSort").onchange = e => { st.sort = e.target.value; render(); };
+function render() {
+  seg("#fDeal", "deal"); seg("#fType", "type"); $("#fLoc").value = st.loc; $("#fSort").value = st.sort;
+  try { localStorage.setItem("rr-filter", JSON.stringify(st)); } catch (e) {}
+  const r = L.filter(l => l.deal === st.deal && (!st.type || l.type === st.type) && (!st.loc || (l.district || l.locality) === st.loc));
+  const big = 1e12;
+  r.sort(st.sort === "asc" ? (a, b) => (a.price || big) - (b.price || big) : st.sort === "desc" ? (a, b) => (b.price || 0) - (a.price || 0) : st.sort === "area" ? (a, b) => (b.area || 0) - (a.area || 0) : (a, b) => String(b.date).localeCompare(String(a.date)));
+  $("#shown").textContent = r.length + (r.length === 1 ? " nehnuteľnosť" : r.length > 1 && r.length < 5 ? " nehnuteľnosti" : " nehnuteľností");
+  $("#grid").innerHTML = r.length ? r.map(l => `
+    <a class="card rv" href="#n-${l.id}">
+      <div class="ph clip"><img src="${esc(imgs(l)[0])}" alt="${esc(l.title)}" loading="lazy"><div class="tags"><span class="tag">${l.deal === "prenajom" ? "Prenájom" : "Predaj"}</span>${l.reduced ? '<span class="tag red">Znížená cena</span>' : ""}</div><span class="more">${imgs(l).length} fotiek →</span></div>
+      <span class="label">${esc(l.locality)}${l.district && !String(l.locality).startsWith(l.district) ? " · okr. " + esc(l.district) : ""}</span>
+      <h3>${esc(l.title)}</h3>
+      <div class="row"><div class="meta">${metaTxt(l).map(m => `<span>${esc(m)}</span>`).join("")}</div><span class="price">${esc(priceTxt(l))}</span></div>
+    </a>`).join("") :
+    `<div class="empty"><h3>${st.deal === "prenajom" ? "Prenájmy práve pripravujem" : "Momentálne nič také v ponuke"}</h3><p>Napíšte mi, čo hľadáte, a ozvem sa hneď, ako sa objaví vhodná nehnuteľnosť.</p><a class="btn" href="#kontakt">Napísať</a></div>`;
+  if (ready) watch($("#grid"));
+}
+render();
+
+/* detail */
+function detail(id) {
+  const l = L.find(x => String(x.id) === String(id));
+  if (!l) { document.body.classList.remove("det"); return; }
+  const im = imgs(l);
+  const params = [["Typ", TYPES[l.type]], ["Ponuka", l.deal === "prenajom" ? "Prenájom" : "Predaj"], ["Lokalita", l.locality], ["Okres", l.district],
+    ["Izby", l.rooms], ["Plocha", l.area && nf(l.area) + " m²"], ["Pozemok", l.land && nf(l.land) + " m²"], ["Pridané", l.date && new Date(l.date + "T12:00").toLocaleDateString("sk-SK")]].filter(x => x[1]);
+  $("#dwrap").innerHTML = `
+    <a class="btn back" href="#ponuky">← Späť na ponuky</a>
+    <div class="gal" id="gal" data-lenis-prevent>${im.map((s, i) => `<div class="ph"><img src="${esc(s)}" alt="${esc(l.title)} – foto ${i + 1}" ${i > 1 ? 'loading="lazy"' : ""}></div>`).join("")}</div>
+    <div class="galbar"><div class="thumbs" id="th" data-lenis-prevent>${im.map((s, i) => `<button aria-label="Foto ${i + 1}" data-i="${i}"><img src="${esc(s)}" alt="" loading="lazy"></button>`).join("")}</div>
+      <div style="display:flex;gap:8px;flex:none"><button class="btn" id="prev" aria-label="Predchádzajúca">‹</button><button class="btn" id="next" aria-label="Ďalšia">›</button></div></div>
+    <div class="dgrid">
+      <div><span class="label">${esc(l.locality)} · ${l.deal === "prenajom" ? "prenájom" : "predaj"}</span><h1>${esc(l.title)}</h1><div class="desc" id="desc">${esc(String(l.desc || "").replace(/\u200b/g, "").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim())}</div><button class="btn more-btn" id="moreBtn">Zobraziť celý popis</button></div>
+      <aside class="side"><span class="label">Cena</span><span class="price">${esc(priceTxt(l))}</span>${l.reduced ? '<span class="label" style="color:var(--acc)">Znížená cena</span>' : ""}
+        <dl class="params">${params.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+        <a class="btn solid" href="#kontakt" id="ask">Mám záujem o obhliadku</a>
+        <a class="label" style="margin-top:14px;text-decoration:none" href="tel:${esc(tel)}">alebo volajte ${esc(CONFIG.phone)}</a>
+      </aside>
+    </div>`;
+  $("#mbar").innerHTML = `<div><span class="label">Cena</span><b>${esc(priceTxt(l))}</b></div><a class="btn" href="tel:${esc(tel)}">Zavolať</a><a class="btn solid" href="#kontakt" id="ask2">Obhliadka</a>`;
+  $("#ask2").onclick = () => setTimeout(() => { $("#fmsg").value = "Mám záujem o obhliadku: " + l.title + " (" + l.locality + ")"; }, 80);
+  document.body.classList.add("det");
+  const d = $("#desc"); if (d.scrollHeight > 560) d.classList.add("short"); else $("#moreBtn").remove();
+  $("#moreBtn")?.addEventListener("click", e => { d.classList.remove("short"); e.currentTarget.remove(); }); $("#nav").classList.remove("hide"); $("#nav").classList.add("solid"); toTop();
+  const g = $("#gal"); let cur = 0;
+  const mark = () => $("#th").querySelectorAll("button").forEach((b, i) => b.classList.toggle("on", i === cur));
+  const go = i => { cur = (i + im.length) % im.length; g.scrollTo({left: cur * g.clientWidth + cur * 10, behavior: "smooth"}); mark(); };
+  g.addEventListener("scroll", () => { cur = Math.round(g.scrollLeft / (g.clientWidth + 10)); mark(); }, {passive: true});
+  $("#prev").onclick = () => go(cur - 1); $("#next").onclick = () => go(cur + 1);
+  $("#th").onclick = e => { const b = e.target.closest("button"); if (b) go(+b.dataset.i); };
+  $("#ask").onclick = () => setTimeout(() => { $("#fmsg").value = "Mám záujem o obhliadku: " + l.title + " (" + l.locality + ")"; }, 80);
+  mark();
+}
+addEventListener("keydown", e => { if (!document.body.classList.contains("det")) return; if (e.key === "ArrowLeft") $("#prev")?.click(); if (e.key === "ArrowRight") $("#next")?.click(); });
+function route() {
+  const h = location.hash.slice(1);
+  if (h.startsWith("n-")) return detail(h.slice(2));
+  const was = document.body.classList.contains("det");
+  document.body.classList.remove("det");
+  if (was) {
+    if (ready) watch(document);
+    const t = h && document.getElementById(h);
+    setTimeout(() => { if (lenis) lenis.resize(); if (t) { lenis ? lenis.scrollTo(t, {immediate: true, offset: -70, force: true}) : t.scrollIntoView(); } else toTop(); onScroll(); }, 0);
+  }
+}
+addEventListener("hashchange", route); route();
+}
+</script>
+</body>
+</html>
