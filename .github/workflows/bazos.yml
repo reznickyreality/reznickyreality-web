@@ -1,0 +1,34 @@
+name: Ponuky z Bazoša
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # každú hodinu
+  workflow_dispatch:        # ručné spustenie tlačidlom Run workflow
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: bazos
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stiahnuť ponuky z Bazoša
+        run: python3 update_listings.py
+      - name: Uložiť zmeny a obnoviť web
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A data img
+          if git diff --cached --quiet; then echo "Bez zmeny."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Ponuky z Bazoša: automatická aktualizácia"
+          git push
+          # push z tohto tokenu sám nespustí zverejnenie GitHub Pages
+          gh api -X POST "repos/${{ github.repository }}/pages/builds"

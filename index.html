@@ -134,6 +134,10 @@ select{font:16px Manrope,sans-serif;min-height:46px;border-radius:999px;border:1
 .tag{background:rgba(236,231,223,.94);color:#231f20;font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px}
 .tag.red{background:#231f20;color:#ece7df}
 .card h3{font-size:28px}
+.ph.sold img{filter:grayscale(1) brightness(.72)}
+.ph.sold::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top right,transparent calc(50% - 2px),#ece7df calc(50% - 1.5px),#ece7df calc(50% + 1.5px),transparent calc(50% + 2px))}
+.stamp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;background:#ece7df;color:#231f20;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:34px;line-height:1;padding:10px 26px 14px;border-radius:999px;pointer-events:none}
+.card.off h3,.card.off .meta{opacity:.6}
 .meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:#5d564e}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid rgba(35,31,32,.18);padding-top:12px}
 .price{font-weight:600;font-size:18px;white-space:nowrap}
@@ -435,9 +439,10 @@ const nf = n => n.toLocaleString("sk-SK").replace(/ /g, " ");
 const TYPES = {byt:"Byt", dom:"Dom", chata:"Chata", pozemok:"Pozemok", priestor:"Obchodný priestor", "iné":"Iné"};
 const imgs = l => l.images && l.images.length ? l.images :
   Array.from({length:l.photos||1}, (_, i) => `https://www.bazos.sk/img/${i+1}/${String(l.id).slice(-3)}/${l.id}.jpg`);
-const byId = id => L.find(l => l.id === id);
+const byId = id => L.find(l => String(l.id) === String(id)) || L.find(l => (l.prevIds || []).some(p => String(p) === String(id)));  /* aj staré číslo obnoveného inzerátu */
+const soldTxt = l => l.deal === "prenajom" ? "Prenajaté" : "Predané";
 const pic = (id, n) => { const l = byId(id); return l ? imgs(l)[Math.min(n, imgs(l).length) - 1] : ""; };
-const priceTxt = l => l.price ? nf(l.price) + " €" + (l.deal === "prenajom" ? " / mes." : "") : (l.priceNote || "Cena na vyžiadanie");
+const priceTxt = l => l.sold ? soldTxt(l) : l.price ? nf(l.price) + " €" + (l.deal === "prenajom" ? " / mes." : "") : (l.priceNote || "Cena na vyžiadanie");
 const metaTxt = l => [l.rooms && l.type === "byt" ? l.rooms + "-izb." : "", l.area ? nf(l.area) + " m²" : "", l.land ? "pozemok " + nf(l.land) + " m²" : ""].filter(Boolean);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mq760 = matchMedia("(max-width: 760px)"), mobile = () => mq760.matches;
@@ -487,10 +492,13 @@ if (HERO_IMAGE) { $("#slides").innerHTML = `<img src="${esc(HERO_IMAGE)}" alt=""
 else document.querySelector(".frame").classList.add("plain");
 $("#slname").textContent = HERO_PLACE;
 $("#yr").textContent = new Date().getFullYear();
-$("#count").textContent = L.length + " aktuálnych ponúk";
+$("#count").textContent = (n => n + (n === 1 ? " aktuálna ponuka" : n > 1 && n < 5 ? " aktuálne ponuky" : " aktuálnych ponúk"))(L.filter(l => !l.sold).length);
 
 /* vybrané – pripnuté panely (na mobile posúvanie do strany) */
-const F = FEATURED.filter(([i]) => byId(i));
+const F = FEATURED.filter(([i]) => byId(i) && !byId(i).sold);
+/* predanú vybranú ponuku nahradí najnovšia aktívna */
+L.filter(l => !l.sold && l.deal === "predaj" && !F.some(([i]) => byId(i) === l)).sort((a, b) => String(b.date).localeCompare(String(a.date)))
+  .slice(0, Math.max(0, FEATURED.length - F.length)).forEach(l => F.push([l.id, 1, l.title]));
 $("#feat").style.setProperty("--n", F.length);
 $("#fstick").innerHTML = F.map(([i, n, head], k) => {
   const l = byId(i); const first = String(l.desc || "").replace(/\u200b/g, "").split("\n").find(x => x.trim().length > 40) || "";
@@ -572,10 +580,11 @@ function render() {
   const r = L.filter(l => l.deal === st.deal && (!st.type || l.type === st.type) && (!st.loc || (l.district || l.locality) === st.loc));
   const big = 1e12;
   r.sort(st.sort === "asc" ? (a, b) => (a.price || big) - (b.price || big) : st.sort === "desc" ? (a, b) => (b.price || 0) - (a.price || 0) : st.sort === "area" ? (a, b) => (b.area || 0) - (a.area || 0) : (a, b) => String(b.date).localeCompare(String(a.date)));
+  r.sort((a, b) => !!a.sold - !!b.sold);  /* predané na koniec */
   $("#shown").textContent = r.length + (r.length === 1 ? " nehnuteľnosť" : r.length > 1 && r.length < 5 ? " nehnuteľnosti" : " nehnuteľností");
   $("#grid").innerHTML = r.length ? r.map(l => `
-    <a class="card rv" href="#n-${l.id}">
-      <div class="ph clip"><img src="${esc(imgs(l)[0])}" alt="${esc(l.title)}" loading="lazy"><div class="tags"><span class="tag">${l.deal === "prenajom" ? "Prenájom" : "Predaj"}</span>${l.reduced ? '<span class="tag red">Znížená cena</span>' : ""}</div><span class="more">${imgs(l).length} fotiek →</span></div>
+    <a class="card rv${l.sold ? " off" : ""}" href="#n-${l.id}">
+      <div class="ph clip${l.sold ? " sold" : ""}"><img src="${esc(imgs(l)[0])}" alt="${esc(l.title)}" loading="lazy">${l.sold ? `<span class="stamp">${soldTxt(l)}</span>` : ""}<div class="tags">${l.sold ? "" : `<span class="tag">${l.deal === "prenajom" ? "Prenájom" : "Predaj"}</span>`}${l.reduced && !l.sold ? '<span class="tag red">Znížená cena</span>' : ""}</div><span class="more">${imgs(l).length} fotiek →</span></div>
       <span class="label">${esc(l.locality)}${l.district && !String(l.locality).startsWith(l.district) ? " · okr. " + esc(l.district) : ""}</span>
       <h3>${esc(l.title)}</h3>
       <div class="row"><div class="meta">${metaTxt(l).map(m => `<span>${esc(m)}</span>`).join("")}</div><span class="price">${esc(priceTxt(l))}</span></div>
@@ -587,26 +596,26 @@ render();
 
 /* detail */
 function detail(id) {
-  const l = L.find(x => String(x.id) === String(id));
+  const l = byId(id);
   if (!l) { document.body.classList.remove("det"); return; }
   const im = imgs(l);
   const params = [["Typ", TYPES[l.type]], ["Ponuka", l.deal === "prenajom" ? "Prenájom" : "Predaj"], ["Lokalita", l.locality], ["Okres", l.district],
     ["Izby", l.rooms], ["Plocha", l.area && nf(l.area) + " m²"], ["Pozemok", l.land && nf(l.land) + " m²"], ["Pridané", l.date && new Date(l.date + "T12:00").toLocaleDateString("sk-SK")]].filter(x => x[1]);
   $("#dwrap").innerHTML = `
     <a class="btn back" href="#ponuky">← Späť na ponuky</a>
-    <div class="gal" id="gal" data-lenis-prevent>${im.map((s, i) => `<div class="ph"><img src="${esc(s)}" alt="${esc(l.title)} – foto ${i + 1}" ${i > 1 ? 'loading="lazy"' : ""}></div>`).join("")}</div>
+    <div class="gal" id="gal" data-lenis-prevent>${im.map((s, i) => `<div class="ph${l.sold ? " sold" : ""}"><img src="${esc(s)}" alt="${esc(l.title)} – foto ${i + 1}" ${i > 1 ? 'loading="lazy"' : ""}></div>`).join("")}</div>
     <div class="galbar"><div class="thumbs" id="th" data-lenis-prevent>${im.map((s, i) => `<button aria-label="Foto ${i + 1}" data-i="${i}"><img src="${esc(s)}" alt="" loading="lazy"></button>`).join("")}</div>
       <div style="display:flex;gap:8px;flex:none"><button class="btn" id="prev" aria-label="Predchádzajúca">‹</button><button class="btn" id="next" aria-label="Ďalšia">›</button></div></div>
     <div class="dgrid">
       <div><span class="label">${esc(l.locality)} · ${l.deal === "prenajom" ? "prenájom" : "predaj"}</span><h1>${esc(l.title)}</h1><div class="desc" id="desc">${esc(String(l.desc || "").replace(/\u200b/g, "").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim())}</div><button class="btn more-btn" id="moreBtn">Zobraziť celý popis</button></div>
-      <aside class="side"><span class="label">Cena</span><span class="price">${esc(priceTxt(l))}</span>${l.reduced ? '<span class="label" style="color:var(--acc)">Znížená cena</span>' : ""}
+      <aside class="side"><span class="label">${l.sold ? "Stav" : "Cena"}</span><span class="price">${esc(priceTxt(l))}</span>${l.reduced && !l.sold ? '<span class="label" style="color:var(--acc)">Znížená cena</span>' : ""}
         <dl class="params">${params.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
-        <a class="btn solid" href="#kontakt" id="ask">Mám záujem o obhliadku</a>
+        <a class="btn solid" href="#kontakt" id="ask">${l.sold ? "Hľadám podobnú" : "Mám záujem o obhliadku"}</a>
         <a class="label" style="margin-top:14px;text-decoration:none" href="tel:${esc(tel)}">alebo volajte ${esc(CONFIG.phone)}</a>
       </aside>
     </div>`;
-  $("#mbar").innerHTML = `<div><span class="label">Cena</span><b>${esc(priceTxt(l))}</b></div><a class="btn" href="tel:${esc(tel)}">Zavolať</a><a class="btn solid" href="#kontakt" id="ask2">Obhliadka</a>`;
-  $("#ask2").onclick = () => setTimeout(() => { $("#fmsg").value = "Mám záujem o obhliadku: " + l.title + " (" + l.locality + ")"; }, 80);
+  $("#mbar").innerHTML = `<div><span class="label">${l.sold ? "Stav" : "Cena"}</span><b>${esc(priceTxt(l))}</b></div><a class="btn" href="tel:${esc(tel)}">Zavolať</a><a class="btn solid" href="#kontakt" id="ask2">${l.sold ? "Podobná" : "Obhliadka"}</a>`;
+  $("#ask2").onclick = () => setTimeout(() => { $("#fmsg").value = (l.sold ? "Hľadám podobnú nehnuteľnosť: " : "Mám záujem o obhliadku: ") + l.title + " (" + l.locality + ")"; }, 80);
   document.body.classList.add("det");
   const d = $("#desc"); if (d.scrollHeight > 560) d.classList.add("short"); else $("#moreBtn").remove();
   $("#moreBtn")?.addEventListener("click", e => { d.classList.remove("short"); e.currentTarget.remove(); }); $("#nav").classList.remove("hide"); $("#nav").classList.add("solid"); toTop();
@@ -616,7 +625,7 @@ function detail(id) {
   g.addEventListener("scroll", () => { cur = Math.round(g.scrollLeft / (g.clientWidth + 10)); mark(); }, {passive: true});
   $("#prev").onclick = () => go(cur - 1); $("#next").onclick = () => go(cur + 1);
   $("#th").onclick = e => { const b = e.target.closest("button"); if (b) go(+b.dataset.i); };
-  $("#ask").onclick = () => setTimeout(() => { $("#fmsg").value = "Mám záujem o obhliadku: " + l.title + " (" + l.locality + ")"; }, 80);
+  $("#ask").onclick = () => setTimeout(() => { $("#fmsg").value = (l.sold ? "Hľadám podobnú nehnuteľnosť: " : "Mám záujem o obhliadku: ") + l.title + " (" + l.locality + ")"; }, 80);
   mark();
 }
 addEventListener("keydown", e => { if (!document.body.classList.contains("det")) return; if (e.key === "ArrowLeft") $("#prev")?.click(); if (e.key === "ArrowRight") $("#next")?.click(); });
