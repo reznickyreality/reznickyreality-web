@@ -8,6 +8,7 @@ Statický web (bez servera a databázy) pre realitnú maklérku Martinu Režnick
 - `data/listings.js` – to isté pre web, vytvára ho skript
 - `update_listings.py` – stiahne aktuálne inzeráty z Bazoša
 - `build_pages.py` – z ponúk vytvorí stránky v `nehnutelnost/`, `sitemap.xml` a zoznam ponúk v `index.html` (spúšťa sa sám po aktualizácii)
+- `obsah/` – texty stránok pre predaj, ocenenie, byty, domy a prenájom (titulky sú v `build_pages.py`)
 - `.claude/skills/seo-autopilot/` – zadanie pre denné SEO, `seo/` – jeho poznámky a záznamy
 
 ## Ako sa aktualizujú ponuky z Bazoša

@@ -40,3 +40,20 @@ main{padding-top:16px!important;padding-bottom:80px!important}
 footer{padding:40px 0;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media(max-width:900px){.dgrid{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+.flinks{display:flex;flex-wrap:wrap;gap:8px 18px;flex-basis:100%}
+.text{padding-top:24px}
+.text>p,.text>ul,.text>ol{max-width:760px;color:#d6d0c7}
+.text .lead{font-size:20px;line-height:1.55;color:var(--ink);margin:0 0 40px}
+.text li{margin:8px 0}
+.text a:not(.card){text-underline-offset:4px}
+.kroky{list-style:none;padding:0;counter-reset:k}
+.kroky li{counter-increment:k;border-top:1px solid var(--line);padding:18px 0 6px 56px;position:relative;margin:0}
+.kroky li::before{content:counter(k);position:absolute;left:0;top:12px;font:italic 300 40px/1 "Cormorant Garamond",serif;color:#c9b79c}
+.kroky p{margin:6px 0 12px}
+.tabulka{overflow-x:auto;max-width:900px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:right;padding:12px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal;padding-left:0}
+th{font-weight:500;color:var(--mute);font-size:13px}
+.vyzva{margin-top:72px;padding:clamp(24px,4vw,48px);border:1px solid var(--line);border-radius:26px}
+.vyzva h2{margin:0 0 10px}.vyzva p{margin:0 0 22px;color:#d6d0c7}.vyzva .btn{margin:0 6px 8px 0}

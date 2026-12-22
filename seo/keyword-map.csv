@@ -1,11 +1,12 @@
 query,intent,monthly volume,difficulty,target URL,status,current position,last checked
-realitná maklérka Rožňava,predávajúci,,,https://reznickyreality.sk/,live,neoverené,
-reality Rožňava,kupujúci aj predávajúci,,,,gap,neoverené,
-predaj bytu Rožňava,predávajúci,,,,gap,neoverené,
-predaj domu Rožňava,predávajúci,,,,gap,neoverené,
-ocenenie nehnuteľnosti Rožňava,predávajúci,,,,gap,neoverené,
-provízia realitného makléra,predávajúci,,,,gap,neoverené,
-byty na predaj Rožňava,kupujúci,,,,gap,neoverené,
-domy na predaj Rožňava,kupujúci,,,,gap,neoverené,
-chata na predaj Slovenský raj,kupujúci,,,https://reznickyreality.sk/nehnutelnost/predaj-horska-chata-v-slovenskom-raji-stratena/,live,neoverené,
-prenájom bytu Rožňava,nájomca,,,https://reznickyreality.sk/nehnutelnost/prenajom-2-izbovy-byt-v-roznave-roznava/,live,neoverené,
+dom na predaj roznava,kupujúci,480,,https://reznickyreality.sk/domy-na-predaj-roznava/,planned,mimo top 10,2026-12-22
+prenajom roznava,nájomca,390,,https://reznickyreality.sk/prenajom-bytu-roznava/,planned,neoverené,2026-12-22
+ocenenie nehnuteľnosti (celé Slovensko),predávajúci,320,,https://reznickyreality.sk/ocenenie-nehnutelnosti-roznava/,planned,neoverené,2026-12-22
+byty na predaj roznava,kupujúci,170,,https://reznickyreality.sk/byty-na-predaj-roznava/,planned,mimo top 10,2026-12-22
+nehnutelnosti roznava,kupujúci aj predávajúci,140,,https://reznickyreality.sk/,live,neoverené,2026-12-22
+reality rožňava,kupujúci aj predávajúci,50,,https://reznickyreality.sk/,live,mimo top 10,2026-12-22
+chata na predaj slovensky raj,kupujúci,40,,https://reznickyreality.sk/nehnutelnost/predaj-horska-chata-v-slovenskom-raji-stratena/,live,mimo top 10,2026-12-22
+pozemky roznava,kupujúci,40,,,gap,neoverené,2026-12-22
+predaj nehnutelnosti roznava,predávajúci,20,,https://reznickyreality.sk/predaj-nehnutelnosti-roznava/,planned,neoverené,2026-12-22
+postup pri predaji bytu (celé Slovensko),predávajúci,20,,https://reznickyreality.sk/predaj-nehnutelnosti-roznava/,planned,neoverené,2026-12-22
+provízia realitnej kancelárie (celé Slovensko),predávajúci,30,,,gap,neoverené,2026-12-22

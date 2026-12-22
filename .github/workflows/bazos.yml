@@ -24,7 +24,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add -A data img nehnutelnost index.html sitemap.xml
+          git add -A data img nehnutelnost *-roznava index.html sitemap.xml
           if git diff --cached --quiet; then echo "Bez zmeny."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
