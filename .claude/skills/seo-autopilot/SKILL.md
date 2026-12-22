@@ -26,6 +26,7 @@ Ship mode:     PR for review
 - Static site on GitHub Pages, no build step. A push to `main` is live within minutes, so work on the branch `seo-autopilot`, merge `main` into it at the start of each run, and keep one open pull request. State in `seo/` lives on that branch until it is merged; read it there.
 - Listings come from Bazoš every hour. Never hand-edit `nehnutelnost/`, `sitemap.xml` or the block between the `PONUKY` markers in `index.html`: change `build_pages.py` and run it. New permanent pages must be added to `sitemap()` there.
 - When a listing conflicts with `main` during a merge, take `main`'s `data/` and run `python3 update_listings.py --iba-js`.
+- Keep the `google*.html` files in the root: they verify Search Console, deleting them removes access. Search Console was connected on 2026-12-22, sitemap submitted; there is no API access, so read it only when the owner makes it available.
 - The repository is public. Put no personal data, client details or private numbers in `seo/`.
 - Do not connect LinkDR, AI SEO Tracker or any other outside service without the owner's yes.
 
