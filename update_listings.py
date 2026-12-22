@@ -11,7 +11,8 @@ Na GitHube ho spúšťa .github/workflows/bazos.yml.
      predaný (na webe ostane s prečiarknutou fotkou),
   4. ak bol inzerát iba obnovený (rovnaký text pod novým číslom), prepojí ho so
      starým a za predaný ho neoznačí,
-  5. uloží data/listings.json a data/listings.js (ten číta index.html).
+  5. uloží data/listings.json a data/listings.js (ten číta index.html),
+  6. cez build_pages.py vytvorí stránky ponúk pre vyhľadávače a sitemap.xml.
 
 Ručne upravené nadpisy a parametre v listings.json ostávajú zachované.
 Ak ponuku nechcete na webe vôbec (napr. stiahnutá z predaja), dajte jej
@@ -29,6 +30,8 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+from build_pages import assign_slugs, build
 
 PROFILE = ("https://www.bazos.sk/hodnotenie.php?idmail=16067641&idphone=16068852"
            "&jmeno=Re%C5%BEnick%C3%BD-Reality")
@@ -201,7 +204,7 @@ def merge(d, old):
             d[k] = was
     if d.get("price"):
         d.pop("priceNote", None)
-    for k in ("prevIds", "hidden"):
+    for k in ("prevIds", "hidden", "slug"):
         if old.get(k):
             d[k] = old[k]
     return d
@@ -235,7 +238,11 @@ def main():
     if JSON_PATH.exists():
         old = {x["id"]: x for x in json.loads(JSON_PATH.read_text(encoding="utf-8"))}
     if "--iba-js" in sys.argv:
-        write_js(list(old.values()))
+        listings = list(old.values())
+        assign_slugs(listings)
+        JSON_PATH.write_text(json.dumps(listings, ensure_ascii=False, indent=1), encoding="utf-8")
+        write_js(listings)
+        build(listings)
         print(f"data/listings.js vytvorený z listings.json ({len(old)} ponúk)")
         return
 
@@ -291,8 +298,10 @@ def main():
         result.append(x)
     result += [x for x in old.values() if x.get("manual")]
 
+    assign_slugs(result)
     JSON_PATH.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     write_js(result)
+    build(result)
     keep = {str(x["id"]) for x in result}
     for i in old:                       # fotky nahradených inzerátov už netreba
         if str(i) not in keep:

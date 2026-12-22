@@ -1,0 +1,11 @@
+query,intent,monthly volume,difficulty,target URL,status,current position,last checked
+realitná maklérka Rožňava,predávajúci,,,https://reznickyreality.sk/,live,neoverené,
+reality Rožňava,kupujúci aj predávajúci,,,,gap,neoverené,
+predaj bytu Rožňava,predávajúci,,,,gap,neoverené,
+predaj domu Rožňava,predávajúci,,,,gap,neoverené,
+ocenenie nehnuteľnosti Rožňava,predávajúci,,,,gap,neoverené,
+provízia realitného makléra,predávajúci,,,,gap,neoverené,
+byty na predaj Rožňava,kupujúci,,,,gap,neoverené,
+domy na predaj Rožňava,kupujúci,,,,gap,neoverené,
+chata na predaj Slovenský raj,kupujúci,,,https://reznickyreality.sk/nehnutelnost/predaj-horska-chata-v-slovenskom-raji-stratena/,live,neoverené,
+prenájom bytu Rožňava,nájomca,,,https://reznickyreality.sk/nehnutelnost/prenajom-2-izbovy-byt-v-roznave-roznava/,live,neoverené,
