@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /seo/
+
+Sitemap: https://reznickyreality.sk/sitemap.xml

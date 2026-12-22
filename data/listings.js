@@ -39,7 +39,8 @@ window.LISTINGS = [
    "img/198711847/17.jpg",
    "img/198711847/18.jpg",
    "img/198711847/19.jpg"
-  ]
+  ],
+  "slug": "predaj-horska-chata-v-slovenskom-raji-stratena"
  },
  {
   "id": 198581199,
@@ -68,7 +69,8 @@ window.LISTINGS = [
    "img/198581199/8.jpg",
    "img/198581199/9.jpg",
    "img/198581199/10.jpg"
-  ]
+  ],
+  "slug": "prenajom-2-izbovy-byt-v-roznave-roznava"
  },
  {
   "id": 198565726,
@@ -108,7 +110,8 @@ window.LISTINGS = [
    "img/198565726/16.jpg",
    "img/198565726/17.jpg",
    "img/198565726/18.jpg"
-  ]
+  ],
+  "slug": "predaj-rodinny-dom-so-zahradou-smilno"
  },
  {
   "id": 198506862,
@@ -148,7 +151,8 @@ window.LISTINGS = [
    "img/198506862/15.jpg",
    "img/198506862/16.jpg",
    "img/198506862/17.jpg"
-  ]
+  ],
+  "slug": "predaj-4-izbovy-dom-s-velkou-garazou-a-zahradou-roznava-kupelna-ul"
  },
  {
   "id": 198339590,
@@ -181,7 +185,8 @@ window.LISTINGS = [
    "img/198339590/12.jpg",
    "img/198339590/13.jpg",
    "img/198339590/14.jpg"
-  ]
+  ],
+  "slug": "predaj-1-izbovy-byt-s-balkonom-ul-letna-roznava"
  },
  {
   "id": 198337817,
@@ -218,7 +223,8 @@ window.LISTINGS = [
    "img/198337817/16.jpg",
    "img/198337817/17.jpg",
    "img/198337817/18.jpg"
-  ]
+  ],
+  "slug": "predaj-rodinny-dom-v-slovenskom-raji-stratena"
  },
  {
   "id": 197882764,
@@ -253,7 +259,8 @@ window.LISTINGS = [
    "img/197882764/14.jpg",
    "img/197882764/15.jpg",
    "img/197882764/16.jpg"
-  ]
+  ],
+  "slug": "predaj-2-izbovy-byt-s-balkonom-podrakos-roznava"
  },
  {
   "id": 197675781,
@@ -286,7 +293,8 @@ window.LISTINGS = [
    "img/197675781/12.jpg",
    "img/197675781/13.jpg",
    "img/197675781/14.jpg"
-  ]
+  ],
+  "slug": "predaj-rodinny-dom-s-pozemkom-4-135-m2-roznava-nadabula"
  },
  {
   "id": 197651329,
@@ -325,7 +333,8 @@ window.LISTINGS = [
    "img/197651329/18.jpg",
    "img/197651329/19.jpg",
    "img/197651329/20.jpg"
-  ]
+  ],
+  "slug": "predaj-priestranny-rodinny-dom-pod-lesom-rakovnica"
  },
  {
   "id": 197225954,
@@ -363,7 +372,8 @@ window.LISTINGS = [
    "img/197225954/17.jpg",
    "img/197225954/18.jpg",
    "img/197225954/19.jpg"
-  ]
+  ],
+  "slug": "predaj-3-izbovy-byt-ul-kyjevska-roznava"
  },
  {
   "id": 197030992,
@@ -402,7 +412,8 @@ window.LISTINGS = [
    "img/197030992/18.jpg",
    "img/197030992/19.jpg",
    "img/197030992/20.jpg"
-  ]
+  ],
+  "slug": "predaj-vinarsky-dom-s-bazenom-a-vinicou-jablonov-nad-turnou"
  },
  {
   "id": 196991467,
@@ -437,6 +448,7 @@ window.LISTINGS = [
    "img/196991467/14.jpg",
    "img/196991467/15.jpg",
    "img/196991467/16.jpg"
-  ]
+  ],
+  "slug": "predaj-priestranny-1-izbovy-byt-v-centre-roznava-centrum"
  }
 ];
