@@ -14,6 +14,7 @@ Overené 2026-12-22 z kódu webu. Zdroj je v zátvorke.
 - Výška provízie, počet predaných nehnuteľností, roky praxe, referencie. Na web ich nepísať, kým ich nedodá.
 
 ## Konkurencia
+- CBF-Reality – https://www.cbf-reality.sk/ (Šafáriková 17, Rožňava; najvyšší odhad návštevnosti z miestnych)
 - RealityRožňava, s.r.o. – https://www.realityroznava.sk/ (našlo ju vyhľadávanie „reality Rožňava“, 2026-12-22)
 - RoKoS reality s.r.o. – https://www.rokos.sk/ (to isté vyhľadávanie)
 - Portály nehnutelnosti.sk, reality.sk a zoznamrealit.sk obsadzujú väčšinu výsledkov.
