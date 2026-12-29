@@ -1,5 +1,55 @@
 [
  {
+  "id": 198907930,
+  "deal": "predaj",
+  "type": "byt",
+  "title": "Priestranný 1-izbový byt v centre",
+  "locality": "Rožňava – centrum",
+  "district": "Rožňava",
+  "price": 105000,
+  "reduced": false,
+  "date": "2026-12-29",
+  "photos": 16,
+  "url": "https://reality.bazos.sk/inzerat/198907930/2izbovy-byt-s-balkonom.php",
+  "desc": "Ponúkame na predaj výnimočne priestranný 1-izbový byt s veľkorysou výmerou až 65 m², situovaný v centre mesta Rožňava na ul. Námestie 1. mája. Byt sa nachádza na 1. poschodí v 3-poschodovom tehlovom bytovom dome (bez výťahu).\n\r\n\n\r\nDispozícia a vybavenie bytu:\n\r\n\n\r\nVstupná chodba s výstupom na balkón, samostatná kuchyňa s komorou, priestranná obytná izba, kúpeľňa vybavená rohovou vaňou a umývadlom, samostatné WC.\n\r\n\n\r\nByt sa predáva vrátane zariadenia: kuchynská linka so spotrebičmi, šatníková skriňa a sedačka. Atuálne je priestor využívaný ako fotoateliér, čo podčiarkuje jeho variabilitu a svetlosť. Veľkým benefitom je možnosť zriadenia interiérového kbu.\n\r\n\n\r\nTechnický stav a parametre:\n\r\n\n\r\nPodlahová plocha: 65 m²\n\r\n\n\r\nKonštrukcia objektu: tehlová\n\r\n\n\r\nOkná: plastové\n\r\n\n\r\nPodlahy: drevené podlahy v kombinácii s dlažbou\n\r\n\n\r\nVykurovanie: lokálne plynové (gamatky)\n\r\n\n\r\nMesačné náklady: cca 180 € / mesiac\n\r\n\n\r\nEnergetický certifikát nie je k dispozícii\n\r\n\n\r\nPríslušenstvo a spoluvlastnícke podiely:\n\r\n\n\r\npivnica v suteréne bytového domu\n\r\nspoločné podkrovie slúžiace ako dodatočný úložný priestor\n\r\nspoločný uzavretý dvor/záhrada v podielovom spoluvlastníctve vlastníkov bytov – ideálny na relax a bezpečné posedenie\n\r\nplánovaná rekonštrukcia bytového domu\n\r\n\n\r\nLokalita a občianska vybavenosť:\n\r\n\n\r\nNehnuteľnosť sa nachádza vo vyhľadávanej lokalite s pešou dostupnosťou na Námestie baníkov. V bezprostrednej blízkosti sa nachádza mestský park, stredné školy, zdravotné stredisko, obchody a kompletná občianska vybavenosť.  Parkovanie priamo pri bytovom dome.\n\r\n\n\r\nHlavné výhody nehnuteľnosti:\n\r\n\n\r\nnadštandardná výmera 65 m² oproti štandardným 1-izbovým bytom\n\r\ntehlová stavba a vysoký potenciál úprav (možnosť krbu)\n\r\nuzavretý, udržiavaný dvor v spoluvlastníctve\n\r\nvýborná lokalita v centre mesta.",
+  "area": 65,
+  "land": null,
+  "rooms": 1,
+  "raw": {
+   "title": "1 izbový byt s balkónom",
+   "locality": "Rožňava",
+   "district": "Rožňava",
+   "type": "byt",
+   "deal": "predaj",
+   "area": 65,
+   "land": null,
+   "rooms": 1,
+   "priceNote": null
+  },
+  "slug": "predaj-priestranny-1-izbovy-byt-v-centre-roznava-centrum",
+  "prevIds": [
+   196991467
+  ],
+  "images": [
+   "img/198907930/1.jpg",
+   "img/198907930/2.jpg",
+   "img/198907930/3.jpg",
+   "img/198907930/4.jpg",
+   "img/198907930/5.jpg",
+   "img/198907930/6.jpg",
+   "img/198907930/7.jpg",
+   "img/198907930/8.jpg",
+   "img/198907930/9.jpg",
+   "img/198907930/10.jpg",
+   "img/198907930/11.jpg",
+   "img/198907930/12.jpg",
+   "img/198907930/13.jpg",
+   "img/198907930/14.jpg",
+   "img/198907930/15.jpg",
+   "img/198907930/16.jpg"
+  ]
+ },
+ {
   "id": 198711847,
   "deal": "predaj",
   "type": "chata",
@@ -533,53 +583,6 @@
    "img/197030992/18.jpg",
    "img/197030992/19.jpg",
    "img/197030992/20.jpg"
-  ]
- },
- {
-  "id": 196991467,
-  "deal": "predaj",
-  "type": "byt",
-  "title": "Priestranný 1-izbový byt v centre",
-  "locality": "Rožňava – centrum",
-  "district": "Rožňava",
-  "price": 105000,
-  "reduced": false,
-  "date": "2026-10-29",
-  "photos": 16,
-  "url": "https://reality.bazos.sk/inzerat/196991467/2izbovy-byt-s-balkonom.php",
-  "desc": "Ponúkame na predaj výnimočne priestranný 1-izbový byt s veľkorysou výmerou až 65 m², situovaný v centre mesta Rožňava na ul. Námestie 1. mája. Byt sa nachádza na 1. poschodí v 3-poschodovom tehlovom bytovom dome (bez výťahu).\n\r\n\n\r\nDispozícia a vybavenie bytu:\n\r\n\n\r\nVstupná chodba s výstupom na balkón, samostatná kuchyňa s komorou, priestranná obytná izba, kúpeľňa vybavená rohovou vaňou a umývadlom, samostatné WC.\n\r\n\n\r\nByt sa predáva vrátane zariadenia: kuchynská linka so spotrebičmi, šatníková skriňa a sedačka. Atuálne je priestor využívaný ako fotoateliér, čo podčiarkuje jeho variabilitu a svetlosť. Veľkým benefitom je možnosť zriadenia interiérového kbu.\n\r\n\n\r\nTechnický stav a parametre:\n\r\n\n\r\nPodlahová plocha: 65 m²\n\r\n\n\r\nKonštrukcia objektu: tehlová\n\r\n\n\r\nOkná: plastové\n\r\n\n\r\nPodlahy: drevené podlahy v kombinácii s dlažbou\n\r\n\n\r\nVykurovanie: lokálne plynové (gamatky)\n\r\n\n\r\nMesačné náklady: cca 180 € / mesiac\n\r\n\n\r\nEnergetický certifikát nie je k dispozícii\n\r\n\n\r\nPríslušenstvo a spoluvlastnícke podiely:\n\r\n\n\r\npivnica v suteréne bytového domu\n\r\nspoločné podkrovie slúžiace ako dodatočný úložný priestor\n\r\nspoločný uzavretý dvor/záhrada v podielovom spoluvlastníctve vlastníkov bytov – ideálny na relax a bezpečné posedenie\n\r\nplánovaná rekonštrukcia bytového domu\n\r\n\n\r\nLokalita a občianska vybavenosť:\n\r\n\n\r\nNehnuteľnosť sa nachádza vo vyhľadávanej lokalite s pešou dostupnosťou na Námestie baníkov. V bezprostrednej blízkosti sa nachádza mestský park, stredné školy, zdravotné stredisko, obchody a kompletná občianska vybavenosť.  Parkovanie priamo pri bytovom dome.\n\r\n\n\r\nHlavné výhody nehnuteľnosti:\n\r\n\n\r\nnadštandardná výmera 65 m² oproti štandardným 1-izbovým bytom\n\r\ntehlová stavba a vysoký potenciál úprav (možnosť krbu)\n\r\nuzavretý, udržiavaný dvor v spoluvlastníctve\n\r\nvýborná lokalita v centre mesta.",
-  "area": 65,
-  "land": null,
-  "rooms": 1,
-  "raw": {
-   "title": "1 izbový byt s balkónom",
-   "locality": "Rožňava",
-   "district": "Rožňava",
-   "type": "byt",
-   "deal": "predaj",
-   "area": 65,
-   "land": null,
-   "rooms": 1,
-   "priceNote": null
-  },
-  "slug": "predaj-priestranny-1-izbovy-byt-v-centre-roznava-centrum",
-  "images": [
-   "img/196991467/1.jpg",
-   "img/196991467/2.jpg",
-   "img/196991467/3.jpg",
-   "img/196991467/4.jpg",
-   "img/196991467/5.jpg",
-   "img/196991467/6.jpg",
-   "img/196991467/7.jpg",
-   "img/196991467/8.jpg",
-   "img/196991467/9.jpg",
-   "img/196991467/10.jpg",
-   "img/196991467/11.jpg",
-   "img/196991467/12.jpg",
-   "img/196991467/13.jpg",
-   "img/196991467/14.jpg",
-   "img/196991467/15.jpg",
-   "img/196991467/16.jpg"
   ]
  }
 ]
