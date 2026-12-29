@@ -16,10 +16,10 @@ window.LISTINGS = [
   "area": 65,
   "land": null,
   "rooms": 1,
-  "slug": "predaj-priestranny-1-izbovy-byt-v-centre-roznava-centrum",
   "prevIds": [
    196991467
   ],
+  "slug": "predaj-priestranny-1-izbovy-byt-v-centre-roznava-centrum",
   "images": [
    "img/198907930/1.jpg",
    "img/198907930/2.jpg",
