@@ -1,6 +1,49 @@
 /* Generované skriptom update_listings.py */
 window.LISTINGS = [
  {
+  "id": 198962631,
+  "deal": "predaj",
+  "type": "dom",
+  "title": "Vinársky dom s bazénom a vinicou",
+  "locality": "Jablonov nad Turňou",
+  "district": "Rožňava",
+  "price": 140000,
+  "reduced": false,
+  "date": "2026-12-31",
+  "photos": 20,
+  "url": "https://reality.bazos.sk/inzerat/198962631/vinarsky-dom-s-bazenom-a-vinicou.php",
+  "desc": "Ponúkame na predaj vinársky dom s bazénom, fínskou saunou a vlastnou vinicou v srdci Slovenského krasu.\n\r\n\n\r\nLokalita: Jablonov nad Turňou (17 km od Rožňavy, 51 km od Košíc)\n\r\nPozemok: 2 354 m² (z toho zastavaná plocha 79 m²)\n\r\nRočné náklady (3 osoby) cca 370 € (elektrina, voda, dane)\n\r\n\n\r\nHLAVNÉ BENEFITY A INVESTIČNÝ POTENCIÁL\n\r\n\n\r\nSkvelá príležitosť na enoturistiku a celoročné užívanie. Nehnuteľnosť je ideálna na celoročný aktívny relax, rodinné sídlo alebo ako zážitkové ubytovanie na prenájom pre milovníkov vína, prírody a wellness.\n\r\n\n\r\nVlastná produkcia vína + kompletné KNOW-HOW. Súčasťou predaja je aj odovzdanie overenej receptúry a kompletného know-how výroby vlastného vína a muštu.\n\r\nRočný výnos vinice: cca 260 l muštu a 225 l bieleho vína.\n\r\n\n\r\nKompletné vybavenie v cene: Predáva sa plne zariadený (nábytok, spotrebiče, vybavenie na údržbu bazéna) vrátane kompletného technického zariadenia na spracovanie vína.\n\r\n\n\r\nDISPOZIČNÉ RIEŠENIE NEHNUTEĽNOSTI\n\r\n\n\r\nDvojpodlažný vinársky dom (kolaudácia r. 2008)\n\r\n\n\r\nPrízemie:\n\r\nKuchyňa spojená so spoločenskou miestnosťou a interiérovým krbom.\n\r\nToaleta s umývadlom.\n\r\n\n\r\nZastrešená terasa pred vstupom do domu.Letná kuchyňa a 2x sklad so samostatným vstupom z vonku.\n\r\n\n\r\nTradičná klembovitá vinárska pivnica ideálna na uskladnenie a zrenie vína.\n\r\n\n\r\nPodkrovie:\n\r\nChodba s nábytkom na mieru a výstupom na balkón s nádherným výhľadom na okolitú prírodu.\n\r\n\n\r\n2 samostatné izby (spolu 4 lôžka + 2 rozkladacie lôžka).\n\r\nKúpeľňa so sprchovacím kútom, WC, umývadlom a fínskou saunou pre dokonalý relax.\n\r\n\n\r\nTECHNICKÉ ŠPECIFIKÁCIE A SIETE\n\r\n\n\r\nStavebný materiál: ytong / tehla\n\r\nStrecha: sedlová (kanadský šindeľ)\n\r\nVykurovanie: pevné palivo / interiérový krb s teplovodnými rozvodmi do radiátorov (zabezpečuje komfortné celoročné bývanie)\n\r\nInžinierske siete: elektrina, verejný vodovod, žumpa\n\r\nOhrev vody: elektrický ohrievač vody (80 l)\n\r\nZariadenie a spotrebiče: chladnička s mrazničkou, elektrický sporák s elektrickou rúrou na pečenie, mikrovlnná rúra, príprava na umývačku riadu, rýchlovarná kanvica.\n\r\n\n\r\nZÁHRADA, VINICA A EXTERIÉR (2 275 m²)\n\r\n\n\r\nZapustený bazén so zastrešením a kompletným príslušenstvom na údržbu so solárnym ohrevom vody.\n\r\nVonkajšie ohnisko, udržiavaná vinica so závlahovým systémom (1000l nádrže na zachytávanie dažďovej vody),\n\r\novocné a okrasné dreviny.\n\r\n\n\r\nParkovanie pre 2 autá pred domom.\n\r\n\n\r\nPrístupová cesta cez obec (štrková časť / asfaltová neupravená).\n\r\n\n\r\nLOKALITA A OKOLIE\n\r\n\n\r\nJablonov nad Turňou je situovaný v tichom a pokojnom prostredí s krásnym výhľadom na Slovenský kras. Obec je súčasťou známej Turnianskej vínnej cesty, kde má pestovanie viniča viac ako 1000-ročnú tradíciu.\n\r\nOkolitá príroda ponúka bohaté vyžitie pre turistov a milovníkov prírody (Zádielska tiesňava, Hrušovské rybníky), hubárov, poľovníkov, rybárov, či milovníkov histórie (Hrad Krásna Hôrka, Kaštieľ Betliar).\n\r\n\n\r\nCena: 140 000 € (vrátane zariadenia, vinárskeho náčinia, know-how a realitného servisu)",
+  "area": null,
+  "land": 2354,
+  "rooms": 2,
+  "slug": "predaj-vinarsky-dom-s-bazenom-a-vinicou-jablonov-nad-turnou",
+  "prevIds": [
+   197030992
+  ],
+  "images": [
+   "img/198962631/1.jpg",
+   "img/198962631/2.jpg",
+   "img/198962631/3.jpg",
+   "img/198962631/4.jpg",
+   "img/198962631/5.jpg",
+   "img/198962631/6.jpg",
+   "img/198962631/7.jpg",
+   "img/198962631/8.jpg",
+   "img/198962631/9.jpg",
+   "img/198962631/10.jpg",
+   "img/198962631/11.jpg",
+   "img/198962631/12.jpg",
+   "img/198962631/13.jpg",
+   "img/198962631/14.jpg",
+   "img/198962631/15.jpg",
+   "img/198962631/16.jpg",
+   "img/198962631/17.jpg",
+   "img/198962631/18.jpg",
+   "img/198962631/19.jpg",
+   "img/198962631/20.jpg"
+  ]
+ },
+ {
   "id": 198907930,
   "deal": "predaj",
   "type": "byt",
@@ -412,46 +455,6 @@ window.LISTINGS = [
    "img/197225954/17.jpg",
    "img/197225954/18.jpg",
    "img/197225954/19.jpg"
-  ]
- },
- {
-  "id": 197030992,
-  "deal": "predaj",
-  "type": "dom",
-  "title": "Vinársky dom s bazénom a vinicou",
-  "locality": "Jablonov nad Turňou",
-  "district": "Rožňava",
-  "price": 140000,
-  "reduced": false,
-  "date": "2026-10-31",
-  "photos": 20,
-  "url": "https://reality.bazos.sk/inzerat/197030992/vinarsky-dom-s-bazenom-a-vinicou.php",
-  "desc": "Ponúkame na predaj vinársky dom s bazénom, fínskou saunou a vlastnou vinicou v srdci Slovenského krasu.\n\r\n\n\r\nLokalita: Jablonov nad Turňou (17 km od Rožňavy, 51 km od Košíc)\n\r\nPozemok: 2 354 m² (z toho zastavaná plocha 79 m²)\n\r\nRočné náklady (3 osoby) cca 370 € (elektrina, voda, dane)\n\r\n\n\r\nHLAVNÉ BENEFITY A INVESTIČNÝ POTENCIÁL\n\r\n\n\r\nSkvelá príležitosť na enoturistiku a celoročné užívanie. Nehnuteľnosť je ideálna na celoročný aktívny relax, rodinné sídlo alebo ako zážitkové ubytovanie na prenájom pre milovníkov vína, prírody a wellness.\n\r\n\n\r\nVlastná produkcia vína + kompletné KNOW-HOW. Súčasťou predaja je aj odovzdanie overenej receptúry a kompletného know-how výroby vlastného vína a muštu.\n\r\nRočný výnos vinice: cca 260 l muštu a 225 l bieleho vína.\n\r\n\n\r\nKompletné vybavenie v cene: Predáva sa plne zariadený (nábytok, spotrebiče, vybavenie na údržbu bazéna) vrátane kompletného technického zariadenia na spracovanie vína.\n\r\n\n\r\nDISPOZIČNÉ RIEŠENIE NEHNUTEĽNOSTI\n\r\n\n\r\nDvojpodlažný vinársky dom (kolaudácia r. 2008)\n\r\n\n\r\nPrízemie:\n\r\nKuchyňa spojená so spoločenskou miestnosťou a interiérovým krbom.\n\r\nToaleta s umývadlom.\n\r\n\n\r\nZastrešená terasa pred vstupom do domu.Letná kuchyňa a 2x sklad so samostatným vstupom z vonku.\n\r\n\n\r\nTradičná klembovitá vinárska pivnica ideálna na uskladnenie a zrenie vína.\n\r\n\n\r\nPodkrovie:\n\r\nChodba s nábytkom na mieru a výstupom na balkón s nádherným výhľadom na okolitú prírodu.\n\r\n\n\r\n2 samostatné izby (spolu 4 lôžka + 2 rozkladacie lôžka).\n\r\nKúpeľňa so sprchovacím kútom, WC, umývadlom a fínskou saunou pre dokonalý relax.\n\r\n\n\r\nTECHNICKÉ ŠPECIFIKÁCIE A SIETE\n\r\n\n\r\nStavebný materiál: ytong / tehla\n\r\nStrecha: sedlová (kanadský šindeľ)\n\r\nVykurovanie: pevné palivo / interiérový krb s teplovodnými rozvodmi do radiátorov (zabezpečuje komfortné celoročné bývanie)\n\r\nInžinierske siete: elektrina, verejný vodovod, žumpa\n\r\nOhrev vody: elektrický ohrievač vody (80 l)\n\r\nZariadenie a spotrebiče: chladnička s mrazničkou, elektrický sporák s elektrickou rúrou na pečenie, mikrovlnná rúra, príprava na umývačku riadu, rýchlovarná kanvica.\n\r\n\n\r\nZÁHRADA, VINICA A EXTERIÉR (2 275 m²)\n\r\n\n\r\nZapustený bazén so zastrešením a kompletným príslušenstvom na údržbu so solárnym ohrevom vody.\n\r\nVonkajšie ohnisko, udržiavaná vinica so závlahovým systémom (1000l nádrže na zachytávanie dažďovej vody),\n\r\novocné a okrasné dreviny.\n\r\n\n\r\nParkovanie pre 2 autá pred domom.\n\r\n\n\r\nPrístupová cesta cez obec (štrková časť / asfaltová neupravená).\n\r\n\n\r\nLOKALITA A OKOLIE\n\r\n\n\r\nJablonov nad Turňou je situovaný v tichom a pokojnom prostredí s krásnym výhľadom na Slovenský kras. Obec je súčasťou známej Turnianskej vínnej cesty, kde má pestovanie viniča viac ako 1000-ročnú tradíciu.\n\r\nOkolitá príroda ponúka bohaté vyžitie pre turistov a milovníkov prírody (Zádielska tiesňava, Hrušovské rybníky), hubárov, poľovníkov, rybárov, či milovníkov histórie (Hrad Krásna Hôrka, Kaštieľ Betliar).\n\r\n\n\r\nCena: 140 000 € (vrátane zariadenia, vinárskeho náčinia, know-how a realitného servisu)",
-  "area": null,
-  "land": 2354,
-  "rooms": 2,
-  "slug": "predaj-vinarsky-dom-s-bazenom-a-vinicou-jablonov-nad-turnou",
-  "images": [
-   "img/197030992/1.jpg",
-   "img/197030992/2.jpg",
-   "img/197030992/3.jpg",
-   "img/197030992/4.jpg",
-   "img/197030992/5.jpg",
-   "img/197030992/6.jpg",
-   "img/197030992/7.jpg",
-   "img/197030992/8.jpg",
-   "img/197030992/9.jpg",
-   "img/197030992/10.jpg",
-   "img/197030992/11.jpg",
-   "img/197030992/12.jpg",
-   "img/197030992/13.jpg",
-   "img/197030992/14.jpg",
-   "img/197030992/15.jpg",
-   "img/197030992/16.jpg",
-   "img/197030992/17.jpg",
-   "img/197030992/18.jpg",
-   "img/197030992/19.jpg",
-   "img/197030992/20.jpg"
   ]
  }
 ];
