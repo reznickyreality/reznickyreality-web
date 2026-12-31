@@ -16,10 +16,10 @@ window.LISTINGS = [
   "area": null,
   "land": 2354,
   "rooms": 2,
-  "slug": "predaj-vinarsky-dom-s-bazenom-a-vinicou-jablonov-nad-turnou",
   "prevIds": [
    197030992
   ],
+  "slug": "predaj-vinarsky-dom-s-bazenom-a-vinicou-jablonov-nad-turnou",
   "images": [
    "img/198962631/1.jpg",
    "img/198962631/2.jpg",
